@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 5 – Ancient China Modified Assessment</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/opendyslexic@0.0.3/opendyslexic.min.css">
+<style>
+/* ─── TOKENS ──────────────────────────────────────────────────── */
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --border: #e0e4ee;
+  --primary: #1F3864; --accent: #2E75B6; --green: #3B6D11;
+  --red: #993C1D; --hint: #854F0B; --text: #1a1a2e; --muted: #666;
+  --focus-ring: 3px solid #2E75B6;
+  --radius: 12px; --font: 'Georgia', serif;
+  --line-spacing: 1.7; --letter-spacing: 0.01em; --font-size: 16px;
+}
+[data-contrast="high"] {
+  --bg: #000; --surface: #111; --border: #fff; --text: #fff;
+  --muted: #ddd; --primary: #fff; --accent: #ff0;
+}
+[data-contrast="dark"] {
+  --bg: #1a1a2e; --surface: #16213e; --border: #0f3460;
+  --text: #e0e0e0; --muted: #aaa; --accent: #4fc3f7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: var(--font-size); }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--text);
+  line-height: var(--line-spacing); letter-spacing: var(--letter-spacing);
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ─── ACCESSIBILITY BAR ───────────────────────────────────────── */
+#a11y-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--primary); color: #fff;
+  padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  border-bottom: 3px solid rgba(255,255,255,0.15);
+}
+.a11y-group { display: flex; align-items: center; gap: 6px; }
+.a11y-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.75; white-space: nowrap; }
+.a11y-select, .a11y-btn {
+  font-size: 12px; padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.12); color: #fff; cursor: pointer;
+  transition: background 0.15s;
+}
+.a11y-select { min-width: 80px; }
+.a11y-select option { color: #000; background: #fff; }
+.a11y-btn:hover, .a11y-btn.active { background: rgba(255,255,255,0.28); }
+.a11y-slider { width: 70px; accent-color: #4CAF82; }
+.a11y-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.2); }
+[dir="rtl"] #a11y-bar { flex-direction: row-reverse; }
+
+/* ─── HEADER ──────────────────────────────────────────────────── */
+.test-header {
+  background: var(--primary); color: #fff;
+  padding: 18px 20px 16px; text-align: center;
+}
+.test-header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.test-header p { font-size: 12px; opacity: 0.75; }
+
+/* ─── STUDENT INFO ────────────────────────────────────────────── */
+.info-row {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;
+  max-width: 800px; margin: 0 auto;
+}
+.info-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 150px; }
+.info-field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.info-field input, .info-field select {
+  padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 14px; font-family: inherit; background: var(--bg); color: var(--text);
+  transition: border-color 0.2s;
+}
+.info-field input:focus, .info-field select:focus { outline: none; border-color: var(--accent); }
+
+/* ─── MAIN ────────────────────────────────────────────────────── */
+.main { max-width: 800px; margin: 0 auto; padding: 20px 16px 60px; }
+
+/* ─── SECTION HEADER ──────────────────────────────────────────── */
+.sec-title {
+  background: var(--primary); color: #fff;
+  padding: 10px 16px; border-radius: 10px 10px 0 0;
+  font-size: 14px; font-weight: 700; margin-top: 28px; margin-bottom: 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-desc {
+  background: var(--surface); border: 1px solid var(--border); border-top: none;
+  padding: 10px 16px 14px; border-radius: 0 0 0 0;
+  font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 2px;
+}
+
+/* ─── QUESTION CARD ───────────────────────────────────────────── */
+.q-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+  transition: box-shadow 0.2s, opacity 0.2s;
+}
+.q-card.focus-dimmed { opacity: 0.25; pointer-events: none; }
+.q-card.focus-active { box-shadow: 0 0 0 3px var(--accent); opacity: 1 !important; pointer-events: auto !important; }
+.q-card:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+
+.q-top {
+  padding: 12px 14px 8px; display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 10px;
+}
+.q-num {
+  font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 4px;
+}
+.q-text { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.5; flex: 1; }
+.q-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.icon-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--muted); cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+  flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.icon-btn.recording { background: var(--red); color: #fff; border-color: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+.q-body { padding: 4px 14px 14px; }
+
+/* ─── HINT ────────────────────────────────────────────────────── */
+.hint-box {
+  background: #fffbf0; border: 1px dashed #e6c96e; border-radius: 8px;
+  padding: 8px 12px; margin-bottom: 10px; font-size: 12px; color: var(--hint);
+  display: none; line-height: 1.5;
+}
+.hint-box.show { display: block; }
+[data-contrast="high"] .hint-box { background: #111; border-color: #ff0; color: #ff0; }
+[data-contrast="dark"] .hint-box { background: #0f3460; border-color: #4fc3f7; color: #4fc3f7; }
+
+/* ─── MC OPTIONS ──────────────────────────────────────────────── */
+.mc-options { display: flex; flex-direction: column; gap: 8px; }
+.mc-option {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--border);
+  cursor: pointer; transition: all 0.15s; background: var(--bg);
+}
+.mc-option:hover { border-color: var(--accent); background: var(--surface); }
+.mc-option input[type="radio"] { margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; width: 16px; height: 16px; }
+.mc-option label { font-size: 14px; cursor: pointer; line-height: 1.4; color: var(--text); }
+
+/* ─── TRUE/FALSE ──────────────────────────────────────────────── */
+.tf-options { display: flex; gap: 10px; }
+.tf-btn {
+  flex: 1; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s; font-family: inherit;
+}
+.tf-btn:hover { border-color: var(--accent); }
+.tf-btn.selected-true { background: #EAF3DE; border-color: var(--green); color: var(--green); }
+.tf-btn.selected-false { background: #FAECE7; border-color: var(--red); color: var(--red); }
+[data-contrast="high"] .tf-btn.selected-true { background: #003300; color: #0f0; border-color: #0f0; }
+[data-contrast="high"] .tf-btn.selected-false { background: #330000; color: #f00; border-color: #f00; }
+.tf-hidden { display: none; }
+
+/* ─── MATCHING ────────────────────────────────────────────────── */
+.word-bank {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: var(--muted);
+}
+.word-bank strong { color: var(--text); }
+.match-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.match-desc { flex: 1; font-size: 14px; line-height: 1.5; padding-top: 6px; }
+.match-select {
+  padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 13px; min-width: 140px; background: var(--bg); color: var(--text);
+  font-family: inherit; flex-shrink: 0;
+}
+.match-select:focus { outline: none; border-color: var(--accent); }
+
+/* ─── SHORT ANSWER ────────────────────────────────────────────── */
+.sa-area {
+  width: 100%; min-height: 140px; padding: 10px 12px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 14px; font-family: inherit; background: var(--bg); color: var(--text);
+  resize: vertical; line-height: var(--line-spacing); letter-spacing: var(--letter-spacing);
+  transition: border-color 0.2s;
+}
+.sa-area:focus { outline: none; border-color: var(--accent); }
+.sa-controls { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.sa-btn {
+  padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+  font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  background: var(--bg); color: var(--text); transition: all 0.15s;
+}
+.sa-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.sa-btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.sa-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sa-btn.recording { background: var(--red); color: #fff; border-color: var(--red); }
+.ai-result {
+  margin-top: 12px; border-radius: 8px; padding: 12px 14px;
+  font-size: 13px; line-height: 1.6; display: none;
+}
+.ai-result.show { display: block; }
+.ai-result.grading { background: #EEF4FF; border: 1px solid #b5d4f4; color: #1a3a6b; }
+.ai-result.done { background: #EAF3DE; border: 1px solid #C0DD97; color: #27500A; }
+.ai-result.error { background: #FAECE7; border: 1px solid #F5C4B3; color: var(--red); }
+.ai-score { font-size: 18px; font-weight: 700; }
+
+/* ─── SUBMIT ──────────────────────────────────────────────────── */
+.submit-wrap { margin-top: 32px; text-align: center; }
+.submit-btn {
+  padding: 14px 40px; background: var(--primary); color: #fff;
+  border: none; border-radius: 10px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: background 0.2s;
+}
+.submit-btn:hover { background: var(--accent); }
+.submit-status { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.submit-status.success { color: var(--green); font-weight: 700; }
+.submit-status.error { color: var(--red); }
+
+/* ─── FOOTER ──────────────────────────────────────────────────── */
+footer {
+  text-align: center; padding: 18px; font-size: 11px; color: var(--muted);
+  border-top: 1px solid var(--border); margin-top: 20px;
+}
+
+/* ─── RTL ─────────────────────────────────────────────────────── */
+[dir="rtl"] .q-top { flex-direction: row-reverse; }
+[dir="rtl"] .match-row { flex-direction: row-reverse; }
+[dir="rtl"] .tf-options { flex-direction: row-reverse; }
+
+/* ─── FOCUS MODE OVERLAY ──────────────────────────────────────── */
+body.focus-mode .q-card { opacity: 0.2; transition: opacity 0.2s; }
+body.focus-mode .q-card:focus-within,
+body.focus-mode .q-card.focus-active { opacity: 1; }
+
+@media (max-width: 520px) {
+  #a11y-bar { gap: 6px; padding: 6px 10px; }
+  .a11y-slider { width: 50px; }
+  .info-row { flex-direction: column; }
+}
+</style>
+</head>
+<body data-contrast="normal">
+
+<!-- ═══════════════════════════════════════════════════════════
+     ACCESSIBILITY BAR
+════════════════════════════════════════════════════════════ -->
+<div id="a11y-bar" role="toolbar" aria-label="Accessibility Tools">
+
+  <div class="a11y-group">
+    <span class="a11y-label" data-i18n="lang">Lang</span>
+    <select class="a11y-select" id="langSel" onchange="setLang(this.value)" aria-label="Language">
+      <option value="en">English</option>
+      <option value="sq">Albanian</option>
+      <option value="ar">العربية</option>
+      <option value="ko">한국어</option>
+    </select>
+  </div>
+
+  <div class="a11y-sep"></div>
+
+  <div class="a11y-group">
+    <span class="a11y-label" data-i18n="font">Font</span>
+    <select class="a11y-select" id="fontSel" onchange="setFont(this.value)" aria-label="Font">
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'OpenDyslexic', sans-serif">OpenDyslexic</option>
+      <option value="Verdana, sans-serif">Verdana</option>
+      <option value="'Courier New', monospace">Courier</option>
+      <option value="Tahoma, sans-serif">Tahoma</option>
+    </select>
+  </div>
+
+  <div class="a11y-sep"></div>
+
+  <div class="a11y-group">
+    <span class="a11y-label" data-i18n="size">Size</span>
+    <input class="a11y-slider" type="range" id="sizeSl" min="13" max="22" value="16" oninput="setSize(this.value)" aria-label="Font size">
+  </div>
+
+  <div class="a11y-sep"></div>
+
+  <div class="a11y-group">
+    <span class="a11y-label" data-i18n="spacing">Lines</span>
+    <input class="a11y-slider" type="range" id="lineSl" min="1.2" max="3" step="0.1" value="1.7" oninput="setLine(this.value)" aria-label="Line spacing">
+  </div>
+
+  <div class="a11y-group">
+    <span class="a11y-label" data-i18n="letters">Letters</span>
+    <input class="a11y-slider" type="range" id="letSl" min="0" max="0.12" step="0.01" value="0.01" oninput="setLetter(this.value)" aria-label="Letter spacing">
+  </div>
+
+  <div class="a11y-sep"></div>
+
+  <div class="a11y-group">
+    <span class="a11y-label" data-i18n="contrast">Color</span>
+    <button class="a11y-btn" onclick="cycleContrast()" id="contrastBtn" aria-label="Toggle contrast">Normal</button>
+  </div>
+
+  <div class="a11y-group">
+    <button class="a11y-btn" id="focusBtn" onclick="toggleFocus()" aria-label="Focus mode" data-i18n="focus">Focus</button>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════════════════ -->
+<div class="test-header">
+  <h1 data-i18n="testTitle">Topic 5 – Ancient China Assessment</h1>
+  <p>7th Grade Social Studies &nbsp;·&nbsp; Mr. Slaughter &nbsp;·&nbsp; Pioneer Middle School</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STUDENT INFO
+════════════════════════════════════════════════════════════ -->
+<div class="info-row">
+  <div class="info-field">
+    <label for="firstName" data-i18n="firstName">First Name</label>
+    <input type="text" id="firstName" autocomplete="given-name" placeholder="First name…">
+  </div>
+  <div class="info-field">
+    <label for="lastName" data-i18n="lastName">Last Name</label>
+    <input type="text" id="lastName" autocomplete="family-name" placeholder="Last name…">
+  </div>
+  <div class="info-field" style="max-width:160px">
+    <label for="hourSel" data-i18n="hour">Hour</label>
+    <select id="hourSel">
+      <option value="" data-i18n="selectHour">Select hour…</option>
+      <option value="1st">1st Hour</option>
+      <option value="2nd">2nd Hour</option>
+      <option value="5th">5th Hour</option>
+      <option value="6th">6th Hour</option>
+    </select>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TEST CONTENT
+════════════════════════════════════════════════════════════ -->
+<div class="main" id="testMain">
+
+  <!-- ── MULTIPLE CHOICE ── -->
+  <div class="sec-title">&#x1F4DD; <span data-i18n="secMC">Multiple Choice</span> <span style="opacity:0.6;font-weight:400;font-size:12px;" data-i18n="sec9q">(9 questions)</span></div>
+  <div class="sec-desc" data-i18n="mcDesc">Choose the best answer for each question. Read all choices carefully.</div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="q1" tabindex="-1" onfocus="activateFocus('q1')">
+    <div class="q-top">
+      <div><div class="q-num">1</div><div class="q-text" data-i18n="q1text">China's early governments were run by a __________, or "ruling family."</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q1text')" title="Read aloud" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h1')" title="Hint" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h1" data-i18n="h1">Think: a "ruling family" that passes power through generations.</div>
+      <div class="mc-options" id="mc1">
+        <label class="mc-option"><input type="radio" name="q1" value="A"> <label data-i18n="q1a">A) Oligarchy</label></label>
+        <label class="mc-option"><input type="radio" name="q1" value="B"> <label data-i18n="q1b">B) Dynasty</label></label>
+        <label class="mc-option"><input type="radio" name="q1" value="C"> <label data-i18n="q1c">C) Parliament</label></label>
+        <label class="mc-option"><input type="radio" name="q1" value="D"> <label data-i18n="q1d">D) Council</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q2" tabindex="-1" onfocus="activateFocus('q2')">
+    <div class="q-top">
+      <div><div class="q-num">2</div><div class="q-text" data-i18n="q2text">The most important spirits to many ancient Chinese were those of whom?</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q2text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h2')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h2" data-i18n="h2">Think about who ancient Chinese people honored in ceremonies and rituals.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q2" value="A"> <label data-i18n="q2a">A) Nature gods</label></label>
+        <label class="mc-option"><input type="radio" name="q2" value="B"> <label data-i18n="q2b">B) Ancestors</label></label>
+        <label class="mc-option"><input type="radio" name="q2" value="C"> <label data-i18n="q2c">C) Emperors</label></label>
+        <label class="mc-option"><input type="radio" name="q2" value="D"> <label data-i18n="q2d">D) Warriors</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q3" tabindex="-1" onfocus="activateFocus('q3')">
+    <div class="q-top">
+      <div><div class="q-num">3</div><div class="q-text" data-i18n="q3text">This philosophy is centered around 5 key relationships in society.</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q3text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h3')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h3" data-i18n="h3">This philosophy was founded by Kong Qiu (also known in the West as Confucius).</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q3" value="A"> <label data-i18n="q3a">A) Daoism</label></label>
+        <label class="mc-option"><input type="radio" name="q3" value="B"> <label data-i18n="q3b">B) Legalism</label></label>
+        <label class="mc-option"><input type="radio" name="q3" value="C"> <label data-i18n="q3c">C) Buddhism</label></label>
+        <label class="mc-option"><input type="radio" name="q3" value="D"> <label data-i18n="q3d">D) Confucianism</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q4" tabindex="-1" onfocus="activateFocus('q4')">
+    <div class="q-top">
+      <div><div class="q-num">4</div><div class="q-text" data-i18n="q4text">This ancient Chinese way of life emphasizes a simple and natural existence, focusing on balance between good and evil (also known as Yin and Yang).</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q4text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h4')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h4" data-i18n="h4">Think: "go with the flow." This philosophy is named after the Chinese word for "The Way."</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q4" value="A"> <label data-i18n="q4a">A) Confucianism</label></label>
+        <label class="mc-option"><input type="radio" name="q4" value="B"> <label data-i18n="q4b">B) Daoism</label></label>
+        <label class="mc-option"><input type="radio" name="q4" value="C"> <label data-i18n="q4c">C) Legalism</label></label>
+        <label class="mc-option"><input type="radio" name="q4" value="D"> <label data-i18n="q4d">D) Buddhism</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q5" tabindex="-1" onfocus="activateFocus('q5')">
+    <div class="q-top">
+      <div><div class="q-num">5</div><div class="q-text" data-i18n="q5text">The Qin ruler believed that the title of "king" was too small for someone of his power, so he declared himself the first __________.</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q5text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h5')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h5" data-i18n="h5">His name "Shi Huangdi" actually MEANS this title in Chinese.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q5" value="A"> <label data-i18n="q5a">A) Pharaoh</label></label>
+        <label class="mc-option"><input type="radio" name="q5" value="B"> <label data-i18n="q5b">B) Sultan</label></label>
+        <label class="mc-option"><input type="radio" name="q5" value="C"> <label data-i18n="q5c">C) Emperor</label></label>
+        <label class="mc-option"><input type="radio" name="q5" value="D"> <label data-i18n="q5d">D) Chancellor</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q6" tabindex="-1" onfocus="activateFocus('q6')">
+    <div class="q-top">
+      <div><div class="q-num">6</div><div class="q-text" data-i18n="q6text">What is standardization?</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q6text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h6')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h6" data-i18n="h6">Shi Huangdi made everyone in China use the same writing, currency, and measurements — that is standardization.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q6" value="A"> <label data-i18n="q6a">A) Making all laws equal</label></label>
+        <label class="mc-option"><input type="radio" name="q6" value="B"> <label data-i18n="q6b">B) Making things uniform across a region</label></label>
+        <label class="mc-option"><input type="radio" name="q6" value="C"> <label data-i18n="q6c">C) Setting prices for goods</label></label>
+        <label class="mc-option"><input type="radio" name="q6" value="D"> <label data-i18n="q6d">D) Dividing land equally</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="q7" tabindex="-1" onfocus="activateFocus('q7')">
+    <div class="q-top">
+      <div><div class="q-num">7</div><div class="q-text" data-i18n="q7text">Which of the five relationships was the most important in Chinese culture?</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q7text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h7')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h7" data-i18n="h7">This is the relationship that connects to "filial piety" — the devotion children show to their parents.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q7" value="A"> <label data-i18n="q7a">A) Friend and Friend</label></label>
+        <label class="mc-option"><input type="radio" name="q7" value="B"> <label data-i18n="q7b">B) Husband and Wife</label></label>
+        <label class="mc-option"><input type="radio" name="q7" value="C"> <label data-i18n="q7c">C) Parent and Child</label></label>
+        <label class="mc-option"><input type="radio" name="q7" value="D"> <label data-i18n="q7d">D) Ruler and Subject</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="q8" tabindex="-1" onfocus="activateFocus('q8')">
+    <div class="q-top">
+      <div><div class="q-num">8</div><div class="q-text" data-i18n="q8text">Which major world religion was spread through trade in China?</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q8text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h8')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h8" data-i18n="h8">This religion began in India and traveled along the Silk Road trade routes into China.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q8" value="A"> <label data-i18n="q8a">A) Christianity</label></label>
+        <label class="mc-option"><input type="radio" name="q8" value="B"> <label data-i18n="q8b">B) Islam</label></label>
+        <label class="mc-option"><input type="radio" name="q8" value="C"> <label data-i18n="q8c">C) Hinduism</label></label>
+        <label class="mc-option"><input type="radio" name="q8" value="D"> <label data-i18n="q8d">D) Buddhism</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="q9" tabindex="-1" onfocus="activateFocus('q9')">
+    <div class="q-top">
+      <div><div class="q-num">9</div><div class="q-text" data-i18n="q9text">The devotion of children to their parents is called:</div></div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('q9text')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('h9')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="h9" data-i18n="h9">"Filial" means "of a child." This was deeply important in Confucianism.</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="q9" value="A"> <label data-i18n="q9a">A) Ancestor Worship</label></label>
+        <label class="mc-option"><input type="radio" name="q9" value="B"> <label data-i18n="q9b">B) Filial Piety</label></label>
+        <label class="mc-option"><input type="radio" name="q9" value="C"> <label data-i18n="q9c">C) The Mandate of Heaven</label></label>
+        <label class="mc-option"><input type="radio" name="q9" value="D"> <label data-i18n="q9d">D) Standardization</label></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TRUE / FALSE ── -->
+  <div class="sec-title">&#x2714; <span data-i18n="secTF">True or False</span> <span style="opacity:0.6;font-weight:400;font-size:12px;" data-i18n="sec7q">(7 questions)</span></div>
+  <div class="sec-desc" data-i18n="tfDesc">Determine whether each statement is True or False.</div>
+
+  <div id="tf-questions"></div>
+
+  <!-- ── MATCHING ── -->
+  <div class="sec-title">&#x1F517; <span data-i18n="secMatch">Matching – Key Figures</span> <span style="opacity:0.6;font-weight:400;font-size:12px;" data-i18n="sec4q">(4 questions)</span></div>
+  <div class="sec-desc" data-i18n="matchDesc">Match each description to the correct person. Each name is used only once.</div>
+
+  <div class="q-card" id="q-match" tabindex="-1" onfocus="activateFocus('q-match')">
+    <div class="q-body" style="padding-top:14px;">
+      <div class="word-bank">
+        <strong data-i18n="wordBank">Word Bank:</strong>
+        <span data-i18n="matchBank"> Laozi &nbsp;·&nbsp; Sun Tzu &nbsp;·&nbsp; Shi Huangdi &nbsp;·&nbsp; Liu Bang</span>
+      </div>
+      <div id="match-rows"></div>
+    </div>
+  </div>
+
+  <!-- ── SHORT ANSWER ── -->
+  <div class="sec-title">&#x270D; <span data-i18n="secSA">Short Answer</span></div>
+  <div class="sec-desc" data-i18n="saDesc">Answer in complete sentences. Use the speak button to record your answer aloud, or type it below.</div>
+
+  <div class="q-card" id="q-sa" tabindex="-1" onfocus="activateFocus('q-sa')">
+    <div class="q-top">
+      <div>
+        <div class="q-num">SA</div>
+        <div class="q-text" id="saPromptText" data-i18n="saPrompt">List and describe ONE achievement from ONE of the three dynasties (Shang, Zhou, or Qin) that we have learned about in this unit. Tell me what the achievement is, which dynasty it came from, what it is/was used for, and how it is important today.</div>
+      </div>
+      <div class="q-actions">
+        <button class="icon-btn" onclick="speak('saPrompt')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('hsa')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="hint-box" id="hsa" data-i18n="hsa">Your answer should have 4 parts: (1) Name the achievement, (2) Name the dynasty, (3) What was it used for?, (4) Why does it matter today? Write in complete sentences.</div>
+      <textarea class="sa-area" id="saAnswer" rows="6" placeholder="Type your answer here…" aria-label="Short answer response"></textarea>
+      <div class="sa-controls">
+        <button class="sa-btn" id="micBtn" onclick="toggleMic()" data-i18n="speakBtn">🎤 Speak Answer</button>
+        <button class="sa-btn primary" onclick="gradeWithAI()" data-i18n="aiBtn">✨ Check with AI</button>
+      </div>
+      <div class="ai-result" id="aiResult"></div>
+    </div>
+  </div>
+
+  <!-- ── SUBMIT ── -->
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="submitTest()" data-i18n="submitBtn">Submit Test</button>
+    <div class="submit-status" id="submitStatus"></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;" data-i18n="submitNote">Your answers will be submitted to your teacher's gradebook.</p>
+  </div>
+
+</div><!-- /main -->
+
+<footer>
+  &copy; 2026 Jason Slaughter &nbsp;·&nbsp; PixelED Path, LLC &nbsp;·&nbsp; All rights reserved.<br>
+  <span style="opacity:0.6;font-size:10px;">Modified Assessment &nbsp;·&nbsp; Topic 5: Early Civilizations of China</span>
+</footer>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// TRANSLATIONS
+// ════════════════════════════════════════════════════════════
+const I18N = {
+  en: {
+    lang:'Lang', font:'Font', size:'Size', spacing:'Lines', letters:'Letters',
+    contrast:'Color', focus:'Focus', testTitle:'Topic 5 – Ancient China Assessment',
+    firstName:'First Name', lastName:'Last Name', hour:'Hour', selectHour:'Select hour…',
+    secMC:'Multiple Choice', sec9q:'(9 questions)', mcDesc:'Choose the best answer for each question. Read all choices carefully.',
+    secTF:'True or False', sec7q:'(7 questions)', tfDesc:'Determine whether each statement is True or False.',
+    secMatch:'Matching – Key Figures', sec4q:'(4 questions)',
+    matchDesc:'Match each description to the correct person. Each name is used only once.',
+    wordBank:'Word Bank:', matchBank:' Laozi · Sun Tzu · Shi Huangdi · Liu Bang',
+    secSA:'Short Answer', saDesc:'Answer in complete sentences. Use the speak button to record your answer aloud, or type it below.',
+    saPrompt:'List and describe ONE achievement from ONE of the three dynasties (Shang, Zhou, or Qin). Tell me what the achievement is, which dynasty it came from, what it is/was used for, and how it is important today.',
+    hsa:'Your answer needs 4 parts: (1) Name the achievement, (2) Name the dynasty, (3) What was it used for?, (4) Why does it matter today? Write in complete sentences.',
+    speakBtn:'🎤 Speak Answer', aiBtn:'✨ Check with AI',
+    submitBtn:'Submit Test', submitNote:'Your answers will be submitted to your teacher\'s gradebook.',
+    trueLabel:'True', falseLabel:'False', selectName:'Select…',
+    q1text:'China\'s early governments were run by a __________, or "ruling family."',
+    h1:'Think: a "ruling family" that passes power through generations.',
+    q1a:'A) Oligarchy', q1b:'B) Dynasty', q1c:'C) Parliament', q1d:'D) Council',
+    q2text:'The most important spirits to many ancient Chinese were those of whom?',
+    h2:'Think about who ancient Chinese people honored in ceremonies and rituals.',
+    q2a:'A) Nature gods', q2b:'B) Ancestors', q2c:'C) Emperors', q2d:'D) Warriors',
+    q3text:'This philosophy is centered around 5 key relationships in society.',
+    h3:'This philosophy was founded by Kong Qiu (also known in the West as Confucius).',
+    q3a:'A) Daoism', q3b:'B) Legalism', q3c:'C) Buddhism', q3d:'D) Confucianism',
+    q4text:'This ancient Chinese way of life emphasizes a simple and natural existence, focusing on balance between good and evil (Yin and Yang).',
+    h4:'Think: "go with the flow." Named after the Chinese word for "The Way."',
+    q4a:'A) Confucianism', q4b:'B) Daoism', q4c:'C) Legalism', q4d:'D) Buddhism',
+    q5text:'The Qin ruler believed the title of "king" was too small, so he declared himself the first __________.',
+    h5:'His name "Shi Huangdi" actually MEANS this title in Chinese.',
+    q5a:'A) Pharaoh', q5b:'B) Sultan', q5c:'C) Emperor', q5d:'D) Chancellor',
+    q6text:'What is standardization?',
+    h6:'Shi Huangdi made everyone in China use the same writing, currency, and measurements.',
+    q6a:'A) Making all laws equal', q6b:'B) Making things uniform across a region', q6c:'C) Setting prices for goods', q6d:'D) Dividing land equally',
+    q7text:'Which of the five relationships was the most important in Chinese culture?',
+    h7:'This connects to "filial piety" — the devotion children show to their parents.',
+    q7a:'A) Friend and Friend', q7b:'B) Husband and Wife', q7c:'C) Parent and Child', q7d:'D) Ruler and Subject',
+    q8text:'Which major world religion was spread through trade in China?',
+    h8:'This religion began in India and traveled along the Silk Road into China.',
+    q8a:'A) Christianity', q8b:'B) Islam', q8c:'C) Hinduism', q8d:'D) Buddhism',
+    q9text:'The devotion of children to their parents is called:',
+    h9:'"Filial" means "of a child." This was deeply important in Confucianism.',
+    q9a:'A) Ancestor Worship', q9b:'B) Filial Piety', q9c:'C) The Mandate of Heaven', q9d:'D) Standardization',
+    tf1:'The earliest written records from China were Oracle Bones from the Shang dynasty.',
+    htf1:'Oracle bones were used by Shang priests — they are China\'s oldest writing.',
+    tf2:'The Zhou rejected many aspects of Shang culture.',
+    htf2:'Think: did the Zhou dynasty keep or throw away Shang traditions?',
+    tf3:'China\'s physical barriers (Taklimakan, Gobi deserts, Himalayan mountains) led to China largely living in isolation.',
+    htf3:'Think about how mountains and deserts would affect travel and communication.',
+    tf4:'According to Daoism, a strong leader and a strong legal system are needed to create social order.',
+    htf4:'Be careful — is this describing Daoism or a different philosophy?',
+    tf5:'Chinese rulers believed they had Heaven\'s support to rule. They called this the Mandate of Heaven.',
+    htf5:'Does this sound like something Chinese emperors actually believed? Yes or no?',
+    tf6:'A monopoly is when several groups work together to control the production of a good or service.',
+    htf6:'A monopoly involves ONE group, not several. Does this statement say "one" or "several"?',
+    tf7:'A set of beliefs about how the world works and how one should live is called a "philosophy."',
+    htf7:'Think of the three Chinese philosophies — Confucianism, Daoism, Legalism. Does this definition fit?',
+    match1:'This rebel general took control of China and established the Han dynasty.',
+    match2:'This man wrote The Art of War, a classic text on military strategy.',
+    match3:'He united China and began construction of the Great Wall.',
+    match4:'According to legend, he is the founder of Daoism.',
+    hm1:'This person came AFTER the Qin dynasty ended.', hm2:'His book on strategy is still studied today.', hm3:'His name literally means "First Emperor."', hm4:'"According to legend" — historians debate if he was a real person.',
+  },
+  sq: { // Albanian
+    lang:'Gjuha', font:'Shkronja', size:'Madhësia', spacing:'Rreshtat', letters:'Shkronjat',
+    contrast:'Ngjyra', focus:'Fokus', testTitle:'Temë 5 – Vlerësim i Kinës së Lashtë',
+    firstName:'Emri', lastName:'Mbiemri', hour:'Ora', selectHour:'Zgjidh orën…',
+    secMC:'Zgjedhje e Shumëfishtë', sec9q:'(9 pyetje)', mcDesc:'Zgjidh përgjigjen më të mirë për çdo pyetje.',
+    secTF:'E Vërtetë apo e Rreme', sec7q:'(7 pohime)', tfDesc:'Përcakto nëse çdo pohim është i vërtetë apo i rremë.',
+    secMatch:'Përputhje – Figurat Kryesore', sec4q:'(4 pyetje)',
+    matchDesc:'Përputh çdo përshkrim me personin e saktë. Çdo emër përdoret vetëm një herë.',
+    wordBank:'Banka e Fjalëve:', matchBank:' Laozi · Sun Tzu · Shi Huangdi · Liu Bang',
+    secSA:'Përgjigje e Shkurtër', saDesc:'Përgjigju me fjali të plota.',
+    saPrompt:'Listo dhe përshkruaj NJË arritje nga NJË nga tre dinastia (Shang, Zhou ose Qin). Thuaj çfarë është arritja, nga cila dinasti vjen, për çfarë shërbente dhe si është e rëndësishme sot.',
+    hsa:'Përgjigja jote duhet të ketë 4 pjesë: (1) Emëro arritjen, (2) Emëro dinastinë, (3) Për çfarë shërbente?, (4) Pse ka rëndësi sot? Shkruaj me fjali të plota.',
+    speakBtn:'🎤 Fol Përgjigjen', aiBtn:'✨ Kontrollo me AI',
+    submitBtn:'Dërgo Testin', submitNote:'Përgjigjet tuaja do t\'i dërgohen mësuesit.',
+    trueLabel:'E Vërtetë', falseLabel:'E Rreme', selectName:'Zgjidh…',
+    q1text:'Qeveritë e hershme të Kinës drejtoheshin nga një __________, ose "familje sunduese."',
+    h1:'Mendoni: një "familje sunduese" që kalon pushtetin brez pas brezi.',
+    q1a:'A) Oligarki', q1b:'B) Dinasti', q1c:'C) Parlament', q1d:'D) Këshill',
+    q2text:'Shpirtrat më të rëndësishëm për shumë kinezë të lashtë ishin ata të kujt?',
+    h2:'Mendoni se kë nderonim kinezët e lashtë në ceremoni dhe rituale.',
+    q2a:'A) Perënditë e natyrës', q2b:'B) Paraardhësit', q2c:'C) Perandorët', q2d:'D) Luftëtarët',
+    q3text:'Kjo filozofi bazohet në 5 marrëdhënie kryesore në shoqëri.',
+    h3:'Kjo filozofi u themelua nga Kong Qiu (i njohur në Perëndim si Konfuci).',
+    q3a:'A) Daorizmi', q3b:'B) Legalizmi', q3c:'C) Budizmi', q3d:'D) Konfucianizmi',
+    q4text:'Kjo mënyrë e lashtë kineze e jetesës thekson ekzistencën e thjeshtë dhe natyrore, duke u fokusuar në ekuilibrin midis të mirës dhe të keqes (Yin dhe Yang).',
+    h4:'Mendoni: "shko me rrjedhën." Emërtuar pas fjalës kineze për "Rruga."',
+    q4a:'A) Konfucianizmi', q4b:'B) Daorizmi', q4c:'C) Legalizmi', q4d:'D) Budizmi',
+    q5text:'Sundimtari Qin besonte se titulli "mbret" ishte shumë i vogël, kështu që e shpalli veten të parin __________.',
+    h5:'Emri i tij "Shi Huangdi" nënkupton këtë titull në gjuhën kineze.',
+    q5a:'A) Faraon', q5b:'B) Sultan', q5c:'C) Perandor', q5d:'D) Kancelar',
+    q6text:'Çfarë është standardizimi?',
+    h6:'Shi Huangdi i bëri të gjithë në Kinë të përdornin të njëjtën shkrim, monedhë dhe matje.',
+    q6a:'A) Bërja e të gjitha ligjeve të barabarta', q6b:'B) Bërja e gjërave uniforme në një rajon', q6c:'C) Vendosja e çmimeve', q6d:'D) Ndarja e tokës në mënyrë të barabartë',
+    q7text:'Cila nga pesë marrëdhëniet ishte më e rëndësishmja në kulturën kineze?',
+    h7:'Lidhet me "devotshmërinë fëmijërore" — devotshmëria e fëmijëve ndaj prindërve të tyre.',
+    q7a:'A) Miku dhe Miku', q7b:'B) Burri dhe Gruaja', q7c:'C) Prindi dhe Fëmija', q7d:'D) Sundimtari dhe Nënshtruesi',
+    q8text:'Cila fe e madhe botërore u përhap nëpërmjet tregtisë në Kinë?',
+    h8:'Kjo fe filloi në Indi dhe udhëtoi përgjatë Rrugës së Mëndafshit në Kinë.',
+    q8a:'A) Krishterizmi', q8b:'B) Islami', q8c:'C) Hinduizmi', q8d:'D) Budizmi',
+    q9text:'Devotshmëria e fëmijëve ndaj prindërve të tyre quhet:',
+    h9:'"Filial" do të thotë "i fëmijës." Kjo ishte shumë e rëndësishme në Konfucianism.',
+    q9a:'A) Adhurimi i Paraardhësve', q9b:'B) Pieteti Fëmijëror', q9c:'C) Mandati i Qiellit', q9d:'D) Standardizimi',
+    tf1:'Të dhënat e para të shkruara nga Kina ishin Kockat Orakulare nga dinastia Shang.',
+    htf1:'Kockat orakulare u përdorën nga priftërinjtë Shang — janë shkrimet më të vjetra të Kinës.',
+    tf2:'Zhou hodhi poshtë shumë aspekte të kulturës Shang.',
+    htf2:'Mendoni: a i mbajti apo i hodhi poshtë traditat Shang dinastia Zhou?',
+    tf3:'Barrierat fizike të Kinës (Shkretëtirat Taklimakan, Gobi, Malet Himalaje) çuan Kinën të jetonte kryesisht e izoluar.',
+    htf3:'Mendoni se si do të ndikojnë malet dhe shkretëtirat në udhëtim dhe komunikim.',
+    tf4:'Sipas Daorizmit, nevojiten një lider i fortë dhe një sistem ligjor i fortë për të krijuar rendin shoqëror.',
+    htf4:'Kujdes — a e përshkruan këtë Daorizmin apo një filozofi tjetër?',
+    tf5:'Sundimtarët kinezë besonin se kishin mbështetjen e Qiellit për të sunduar. E quajtën këtë Mandatin e Qiellit.',
+    htf5:'A tingëllon kjo si diçka që perandorët kinezë besonin vërtet?',
+    tf6:'Monopoli është kur disa grupe bashkëpunojnë për të kontrolluar prodhimin e një malli ose shërbimi.',
+    htf6:'Një monopol përfshin NJË grup, jo disa. A thotë "një" apo "disa" ky pohim?',
+    tf7:'Një grup besimesh rreth mënyrës se si funksionon bota dhe si duhet të jetojë njeriu quhet "filozofi."',
+    htf7:'Mendoni tre filozofitë kineze — Konfucianizmin, Daorizmin, Legalizmin. A përshtatet kjo përkufizim?',
+    match1:'Ky gjeneral rebel mori kontrollin e Kinës dhe themeloi dinastinë Han.',
+    match2:'Ky njeri shkroi Artin e Luftës, një tekst klasik mbi strategjinë ushtarake.',
+    match3:'Ai bashkoi Kinën dhe filloi ndërtimin e Murit të Madh.',
+    match4:'Sipas legjendës, ai është themelues i Daorizmit.',
+    hm1:'Ky person erdhi PAS mbarimit të dinastisë Qin.', hm2:'Libri i tij mbi strategjinë studiohet ende sot.', hm3:'Emri i tij do të thotë fjalë për fjalë "Perandori i Parë."', hm4:'"Sipas legjendës" — historianët debatojnë nëse ishte person real.',
+  },
+  ar: { // Arabic
+    lang:'اللغة', font:'الخط', size:'الحجم', spacing:'التباعد', letters:'المسافات',
+    contrast:'اللون', focus:'تركيز', testTitle:'الموضوع 5 – تقييم الصين القديمة',
+    firstName:'الاسم الأول', lastName:'اسم العائلة', hour:'الحصة', selectHour:'اختر الحصة…',
+    secMC:'اختيار من متعدد', sec9q:'(9 أسئلة)', mcDesc:'اختر الإجابة الأفضل لكل سؤال. اقرأ جميع الخيارات بعناية.',
+    secTF:'صح أم خطأ', sec7q:'(7 عبارات)', tfDesc:'حدد ما إذا كانت كل عبارة صحيحة أم خاطئة.',
+    secMatch:'مطابقة – الشخصيات الرئيسية', sec4q:'(4 أسئلة)',
+    matchDesc:'طابق كل وصف مع الشخص الصحيح. كل اسم يُستخدم مرة واحدة فقط.',
+    wordBank:'قائمة الكلمات:', matchBank:' لاوتزي · سون تزو · شي هوانغدي · ليو بانغ',
+    secSA:'إجابة قصيرة', saDesc:'أجب بجمل كاملة.',
+    saPrompt:'أدرج وصف إنجازًا واحدًا من إحدى الأسرات الثلاث (شانغ أو تشو أو تشين). أخبرني ما هو الإنجاز، من أي سلالة جاء، ما الذي استُخدم من أجله، وكيف يهمنا اليوم.',
+    hsa:'إجابتك تحتاج 4 أجزاء: (1) سمِّ الإنجاز، (2) سمِّ السلالة، (3) لماذا استُخدم؟، (4) لماذا يهم اليوم؟ اكتب بجمل كاملة.',
+    speakBtn:'🎤 تكلم بإجابتك', aiBtn:'✨ تحقق مع الذكاء الاصطناعي',
+    submitBtn:'تسليم الاختبار', submitNote:'ستُرسل إجاباتك إلى مدرسك.',
+    trueLabel:'صحيح', falseLabel:'خطأ', selectName:'اختر…',
+    q1text:'كانت الحكومات الصينية المبكرة تُدار من قِبَل __________ أو "عائلة حاكمة."',
+    h1:'فكّر: "عائلة حاكمة" تنقل السلطة عبر الأجيال.',
+    q1a:'أ) أوليغارشية', q1b:'ب) سلالة حاكمة', q1c:'ج) برلمان', q1d:'د) مجلس',
+    q2text:'من كانت أرواحهم الأكثر أهمية لكثير من الصينيين القدماء؟',
+    h2:'فكّر فيمن كان الصينيون القدماء يكرّمونهم في مراسمهم وطقوسهم.',
+    q2a:'أ) آلهة الطبيعة', q2b:'ب) الأجداد', q2c:'ج) الأباطرة', q2d:'د) المحاربون',
+    q3text:'هذه الفلسفة تمحورت حول 5 علاقات رئيسية في المجتمع.',
+    h3:'أسّست هذه الفلسفة كونغ تشيو (المعروف في الغرب بكونفوشيوس).',
+    q3a:'أ) الطاوية', q3b:'ب) الشرعانية', q3c:'ج) البوذية', q3d:'د) الكونفوشيوسية',
+    q4text:'هذا النهج الصيني القديم في الحياة يُركّز على وجود بسيط وطبيعي، مع التركيز على التوازن بين الخير والشر (يين ويانغ).',
+    h4:'فكّر: "اجرِ مع التيار." سُمّيت على كلمة صينية تعني "الطريق."',
+    q4a:'أ) الكونفوشيوسية', q4b:'ب) الطاوية', q4c:'ج) الشرعانية', q4d:'د) البوذية',
+    q5text:'اعتقد حاكم تشين أن لقب "ملك" صغير جداً، فأعلن نفسه أول __________.',
+    h5:'اسمه "شي هوانغدي" يعني هذا اللقب بالفعل بالصينية.',
+    q5a:'أ) فرعون', q5b:'ب) سلطان', q5c:'ج) إمبراطور', q5d:'د) مستشار',
+    q6text:'ما هو التوحيد القياسي؟',
+    h6:'جعل شي هوانغدي الجميع في الصين يستخدمون نفس الكتابة والعملة والمقاييس.',
+    q6a:'أ) جعل جميع القوانين متساوية', q6b:'ب) توحيد الأشياء عبر منطقة ما', q6c:'ج) تحديد أسعار البضائع', q6d:'د) تقسيم الأراضي بالتساوي',
+    q7text:'أيٌّ من العلاقات الخمس كانت الأهم في الثقافة الصينية؟',
+    h7:'ترتبط بـ"التقوى البنوية" — إخلاص الأبناء لوالديهم.',
+    q7a:'أ) الصديق والصديق', q7b:'ب) الزوج والزوجة', q7c:'ج) الوالد والطفل', q7d:'د) الحاكم والرعية',
+    q8text:'أي دين عالمي كبير انتشر عبر التجارة في الصين؟',
+    h8:'بدأ هذا الدين في الهند وانتشر عبر طريق الحرير إلى الصين.',
+    q8a:'أ) المسيحية', q8b:'ب) الإسلام', q8c:'ج) الهندوسية', q8d:'د) البوذية',
+    q9text:'تُسمّى تفاني الأبناء لوالديهم:',
+    h9:'"البنوي" تعني "الخاص بالأبناء." كانت هذه مهمة جداً في الكونفوشيوسية.',
+    q9a:'أ) عبادة الأجداد', q9b:'ب) التقوى البنوية', q9c:'ج) تفويض السماء', q9d:'د) التوحيد القياسي',
+    tf1:'أقدم السجلات المكتوبة من الصين كانت عظام أوراكل من أسرة شانغ.',
+    htf1:'عظام أوراكل استُخدمت من قِبَل كهنة شانغ — وهي أقدم كتابات الصين.',
+    tf2:'رفضت أسرة تشو كثيراً من جوانب ثقافة شانغ.',
+    htf2:'فكّر: هل احتفظت أسرة تشو بتقاليد شانغ أم رفضتها؟',
+    tf3:'أدّت العوائق الطبيعية في الصين (صحراء تكلاماكان، صحراء غوبي، جبال الهيمالايا) إلى عيش الصين في عزلة كبيرة.',
+    htf3:'فكّر كيف ستؤثر الجبال والصحاري على السفر والتواصل.',
+    tf4:'وفقاً للطاوية، يحتاج المجتمع إلى قائد قوي ونظام قانوني قوي لخلق النظام الاجتماعي.',
+    htf4:'انتبه — هل هذا يصف الطاوية أم فلسفة أخرى؟',
+    tf5:'اعتقد الحكام الصينيون أنهم يحظون بدعم السماء للحكم. وأسموا هذا الحق تفويض السماء.',
+    htf5:'هل يبدو هذا شيئاً الأباطرة الصينيون آمنوا به فعلاً؟',
+    tf6:'الاحتكار هو عندما تتعاون عدة مجموعات للسيطرة على إنتاج سلعة أو خدمة.',
+    htf6:'الاحتكار يتضمن مجموعة واحدة، وليس عدة مجموعات. هل تقول هذه العبارة "واحدة" أم "عدة"؟',
+    tf7:'مجموعة من المعتقدات حول كيفية عمل العالم وكيفية العيش تُسمى "فلسفة."',
+    htf7:'فكّر في الفلسفات الصينية الثلاث — الكونفوشيوسية والطاوية والشرعانية. هل ينطبق هذا التعريف؟',
+    match1:'هذا الجنرال المتمرد استولى على الصين وأسّس أسرة هان.',
+    match2:'كتب هذا الرجل "فن الحرب"، وهو نص كلاسيكي في الاستراتيجية العسكرية.',
+    match3:'وحّد الصين وبدأ بناء سور الصين العظيم.',
+    match4:'وفقاً للأسطورة، هو مؤسس الطاوية.',
+    hm1:'جاء هذا الشخص بعد انتهاء أسرة تشين.', hm2:'كتابه عن الاستراتيجية لا يزال يُدرَّس حتى اليوم.', hm3:'اسمه يعني حرفياً "الإمبراطور الأول."', hm4:'"وفقاً للأسطورة" — يتجادل المؤرخون حول ما إذا كان شخصاً حقيقياً.',
+  },
+  ko: { // Korean
+    lang:'언어', font:'글꼴', size:'크기', spacing:'줄간격', letters:'자간',
+    contrast:'색상', focus:'집중', testTitle:'주제 5 – 고대 중국 평가',
+    firstName:'이름', lastName:'성', hour:'수업', selectHour:'수업 선택…',
+    secMC:'객관식', sec9q:'(9문제)', mcDesc:'각 문제에서 가장 알맞은 답을 고르세요.',
+    secTF:'참 또는 거짓', sec7q:'(7문항)', tfDesc:'각 문장이 참인지 거짓인지 판단하세요.',
+    secMatch:'연결하기 – 주요 인물', sec4q:'(4문제)',
+    matchDesc:'각 설명과 올바른 인물을 연결하세요. 각 이름은 한 번만 사용됩니다.',
+    wordBank:'단어 목록:', matchBank:' 노자 · 손자 · 시황제 · 유방',
+    secSA:'단답형', saDesc:'완전한 문장으로 답하세요.',
+    saPrompt:'우리가 배운 세 왕조(상, 주, 진) 중 하나에서 하나의 업적을 나열하고 설명하세요. 업적이 무엇인지, 어느 왕조에서 나온 것인지, 무엇에 사용되었는지, 오늘날 어떻게 중요한지 말하세요.',
+    hsa:'답변에 4가지 요소가 필요합니다: (1) 업적 이름, (2) 왕조 이름, (3) 무엇에 사용되었는지, (4) 오늘날 왜 중요한지. 완전한 문장으로 쓰세요.',
+    speakBtn:'🎤 말로 답하기', aiBtn:'✨ AI로 확인',
+    submitBtn:'시험 제출', submitNote:'답변이 선생님의 성적부로 제출됩니다.',
+    trueLabel:'참', falseLabel:'거짓', selectName:'선택…',
+    q1text:'고대 중국의 초기 정부는 __________ 또는 "지배 가문"에 의해 운영되었습니다.',
+    h1:'생각해 보세요: 세대를 거쳐 권력을 전달하는 "지배 가문".',
+    q1a:'A) 과두제', q1b:'B) 왕조', q1c:'C) 의회', q1d:'D) 평의회',
+    q2text:'많은 고대 중국인들에게 가장 중요한 정령은 누구의 것이었나요?',
+    h2:'고대 중국인들이 의식과 의례에서 누구를 공경했는지 생각해 보세요.',
+    q2a:'A) 자연의 신', q2b:'B) 조상', q2c:'C) 황제', q2d:'D) 전사',
+    q3text:'이 철학은 사회의 5가지 핵심 관계를 중심으로 합니다.',
+    h3:'이 철학은 공자(서양에서는 Confucius로 알려진)가 창시했습니다.',
+    q3a:'A) 도교', q3b:'B) 법가', q3c:'C) 불교', q3d:'D) 유교',
+    q4text:'이 고대 중국의 삶의 방식은 단순하고 자연스러운 존재를 강조하며, 선과 악의 균형(음양)에 초점을 맞춥니다.',
+    h4:'생각해 보세요: "흐름에 따라가라." 중국어로 "도(道, 길)"를 의미하는 단어에서 유래했습니다.',
+    q4a:'A) 유교', q4b:'B) 도교', q4c:'C) 법가', q4d:'D) 불교',
+    q5text:'진나라 통치자는 "왕"이라는 칭호가 너무 작다고 생각해 자신을 최초의 __________으로 선언했습니다.',
+    h5:'그의 이름 "시황제(始皇帝)"는 중국어로 이 칭호를 의미합니다.',
+    q5a:'A) 파라오', q5b:'B) 술탄', q5c:'C) 황제', q5d:'D) 재상',
+    q6text:'표준화란 무엇인가요?',
+    h6:'시황제는 중국 전역에서 같은 문자, 화폐, 측정 단위를 사용하게 했습니다.',
+    q6a:'A) 모든 법을 동등하게 만들기', q6b:'B) 한 지역 전체에서 사물을 통일하기', q6c:'C) 상품 가격 설정', q6d:'D) 토지를 균등하게 분배',
+    q7text:'유교의 다섯 가지 관계 중 중국 문화에서 가장 중요한 것은 무엇인가요?',
+    h7:'"효도"와 연결됩니다 — 자녀가 부모에게 보이는 헌신.',
+    q7a:'A) 친구와 친구', q7b:'B) 남편과 아내', q7c:'C) 부모와 자녀', q7d:'D) 통치자와 신하',
+    q8text:'어떤 주요 세계 종교가 중국에서 무역을 통해 퍼졌나요?',
+    h8:'이 종교는 인도에서 시작하여 실크로드를 따라 중국으로 전해졌습니다.',
+    q8a:'A) 기독교', q8b:'B) 이슬람교', q8c:'C) 힌두교', q8d:'D) 불교',
+    q9text:'자녀가 부모에게 헌신하는 것을 무엇이라고 하나요?',
+    h9:'"효(孝)"는 "자녀의"를 의미합니다. 유교에서 매우 중요했습니다.',
+    q9a:'A) 조상 숭배', q9b:'B) 효도', q9c:'C) 천명', q9d:'D) 표준화',
+    tf1:'중국 최초의 문자 기록은 상나라의 갑골문이었습니다.',
+    htf1:'갑골문은 상나라 사제들이 사용했으며 중국의 가장 오래된 글쓰기입니다.',
+    tf2:'주나라는 상나라 문화의 많은 측면을 거부했습니다.',
+    htf2:'생각해 보세요: 주나라는 상나라의 전통을 유지했나요, 아니면 버렸나요?',
+    tf3:'중국의 물리적 장벽(타클라마칸 사막, 고비 사막, 히말라야 산맥)으로 인해 중국은 대체로 고립되어 살았습니다.',
+    htf3:'산과 사막이 여행과 소통에 어떤 영향을 미칠지 생각해 보세요.',
+    tf4:'도교에 따르면, 사회 질서를 만들기 위해서는 강한 지도자와 강한 법 체계가 필요합니다.',
+    htf4:'주의하세요 — 이것이 도교를 묘사하는 건지, 아니면 다른 철학을 묘사하는 건지?',
+    tf5:'중국 통치자들은 통치하기 위한 하늘의 지지가 있다고 믿었습니다. 그들은 이 통치 권리를 천명이라고 불렀습니다.',
+    htf5:'이것이 실제로 중국 황제들이 믿었던 것처럼 들리나요?',
+    tf6:'독점이란 여러 집단이 협력하여 상품이나 서비스의 생산을 통제하는 것입니다.',
+    htf6:'독점은 하나의 집단이 통제합니다, 여러 집단이 아닙니다. 이 문장은 "하나" 또는 "여러"라고 말하나요?',
+    tf7:'세상이 어떻게 작동하는지, 어떻게 살아야 하는지에 대한 믿음의 집합을 "철학"이라고 합니다.',
+    htf7:'세 가지 중국 철학 — 유교, 도교, 법가 — 을 생각해 보세요. 이 정의가 맞나요?',
+    match1:'이 반란 장군이 중국을 장악하고 한나라를 세웠습니다.',
+    match2:'이 사람은 군사 전략에 관한 고전인 손자병법을 썼습니다.',
+    match3:'그는 중국을 통일하고 만리장성 건설을 시작했습니다.',
+    match4:'전설에 따르면, 그는 도교의 창시자입니다.',
+    hm1:'이 사람은 진나라가 끝난 후에 등장했습니다.', hm2:'그의 전략에 관한 책은 오늘날에도 연구됩니다.', hm3:'그의 이름은 문자 그대로 "첫 번째 황제"를 의미합니다.', hm4:'"전설에 따르면" — 역사가들은 그가 실제 인물인지 논쟁합니다.',
+  }
+};
+
+let currentLang = 'en';
+let focusModeOn = false;
+let contrastMode = 'normal';
+const contrastCycle = ['normal','high','dark'];
+let contrastIdx = 0;
+let micRecognition = null;
+let micActive = false;
+
+// ════════════════════════════════════════════════════════════
+// BUILD DYNAMIC SECTIONS
+// ════════════════════════════════════════════════════════════
+const TF_DATA = [
+  {id:'tf1',hid:'htf1'},{id:'tf2',hid:'htf2'},{id:'tf3',hid:'htf3'},
+  {id:'tf4',hid:'htf4'},{id:'tf5',hid:'htf5'},{id:'tf6',hid:'htf6'},{id:'tf7',hid:'htf7'}
+];
+
+const MATCH_DATA = [
+  {id:'match1',hid:'hm1',name:'Liu Bang'},
+  {id:'match2',hid:'hm2',name:'Sun Tzu'},
+  {id:'match3',hid:'hm3',name:'Shi Huangdi'},
+  {id:'match4',hid:'hm4',name:'Laozi'}
+];
+
+function buildTF() {
+  const t = I18N[currentLang];
+  const container = document.getElementById('tf-questions');
+  container.innerHTML = TF_DATA.map((d,i) => `
+    <div class="q-card" id="q-${d.id}" tabindex="-1" onfocus="activateFocus('q-${d.id}')">
+      <div class="q-top">
+        <div><div class="q-num">${i+1}</div><div class="q-text" id="txt-${d.id}">${t[d.id]}</div></div>
+        <div class="q-actions">
+          <button class="icon-btn" onclick="speak('txt-${d.id}')" aria-label="Read aloud">&#x1F50A;</button>
+          <button class="icon-btn" onclick="toggleHint('hint-${d.id}')" aria-label="Hint">&#x1F4A1;</button>
+        </div>
+      </div>
+      <div class="q-body">
+        <div class="hint-box" id="hint-${d.id}">${t[d.hid]}</div>
+        <input type="hidden" id="val-${d.id}" value="">
+        <div class="tf-options">
+          <button class="tf-btn" id="btn-true-${d.id}" onclick="setTF('${d.id}','true')">${t.trueLabel}</button>
+          <button class="tf-btn" id="btn-false-${d.id}" onclick="setTF('${d.id}','false')">${t.falseLabel}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function buildMatch() {
+  const t = I18N[currentLang];
+  const names = ['Laozi','Sun Tzu','Shi Huangdi','Liu Bang'];
+  const opts = names.map(n => `<option value="${n}">${n}</option>`).join('');
+  document.getElementById('match-rows').innerHTML = MATCH_DATA.map(d => `
+    <div class="match-row">
+      <div class="q-actions" style="flex-shrink:0;gap:4px;">
+        <button class="icon-btn" onclick="speak('mtxt-${d.id}')" aria-label="Read aloud">&#x1F50A;</button>
+        <button class="icon-btn" onclick="toggleHint('mhint-${d.id}')" aria-label="Hint">&#x1F4A1;</button>
+      </div>
+      <div style="flex:1;">
+        <div class="hint-box" id="mhint-${d.id}" style="margin-bottom:6px;">${t[d.hid]}</div>
+        <div class="match-desc" id="mtxt-${d.id}">${t[d.id]}</div>
+      </div>
+      <select class="match-select" id="sel-${d.id}" aria-label="Select person">
+        <option value="">${t.selectName}</option>
+        ${opts}
+      </select>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// LANGUAGE
+// ════════════════════════════════════════════════════════════
+function setLang(lang) {
+  currentLang = lang;
+  const t = I18N[lang];
+  const isRTL = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+  // update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+  // update hour options
+  const hourLabels = { en:['1st Hour','2nd Hour','5th Hour','6th Hour'], sq:['Ora 1','Ora 2','Ora 5','Ora 6'], ar:['الحصة الأولى','الحصة الثانية','الحصة الخامسة','الحصة السادسة'], ko:['1교시','2교시','5교시','6교시'] };
+  const hourSel = document.getElementById('hourSel');
+  const hLabels = hourLabels[lang] || hourLabels.en;
+  const vals = ['1st','2nd','5th','6th'];
+  const curVal = hourSel.value;
+  hourSel.innerHTML = `<option value="">${t.selectHour}</option>` + vals.map((v,i) => `<option value="${v}">${hLabels[i]}</option>`).join('');
+  hourSel.value = curVal;
+  // rebuild dynamic sections
+  buildTF();
+  buildMatch();
+  // update SA placeholder
+  document.getElementById('saAnswer').placeholder = lang === 'ar' ? 'اكتب إجابتك هنا…' : lang === 'ko' ? '여기에 답을 입력하세요…' : lang === 'sq' ? 'Shkruaj përgjigjen tënde këtu…' : 'Type your answer here…';
+}
+
+// ════════════════════════════════════════════════════════════
+// ACCESSIBILITY
+// ════════════════════════════════════════════════════════════
+function setFont(f) { document.documentElement.style.setProperty('--font', f); }
+function setSize(v) { document.documentElement.style.setProperty('--font-size', v + 'px'); }
+function setLine(v) { document.documentElement.style.setProperty('--line-spacing', v); }
+function setLetter(v) { document.documentElement.style.setProperty('--letter-spacing', v + 'em'); }
+
+function cycleContrast() {
+  contrastIdx = (contrastIdx + 1) % contrastCycle.length;
+  contrastMode = contrastCycle[contrastIdx];
+  document.body.setAttribute('data-contrast', contrastMode);
+  const labels = { normal:'Normal', high:'High ⬛', dark:'Dark 🌙' };
+  document.getElementById('contrastBtn').textContent = labels[contrastMode];
+}
+
+function toggleFocus() {
+  focusModeOn = !focusModeOn;
+  document.body.classList.toggle('focus-mode', focusModeOn);
+  const btn = document.getElementById('focusBtn');
+  btn.classList.toggle('active', focusModeOn);
+  btn.textContent = focusModeOn ? 'Focus ✓' : (I18N[currentLang].focus || 'Focus');
+}
+
+function activateFocus(id) {
+  if (!focusModeOn) return;
+  document.querySelectorAll('.q-card').forEach(c => c.classList.remove('focus-active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('focus-active');
+}
+
+function toggleHint(id) {
+  const h = document.getElementById(id);
+  if (h) h.classList.toggle('show');
+}
+
+// ════════════════════════════════════════════════════════════
+// TRUE/FALSE
+// ════════════════════════════════════════════════════════════
+function setTF(id, val) {
+  document.getElementById('val-' + id).value = val;
+  document.getElementById('btn-true-' + id).className = 'tf-btn' + (val === 'true' ? ' selected-true' : '');
+  document.getElementById('btn-false-' + id).className = 'tf-btn' + (val === 'false' ? ' selected-false' : '');
+}
+
+// ════════════════════════════════════════════════════════════
+// TTS
+// ════════════════════════════════════════════════════════════
+function speak(elId) {
+  if (!window.speechSynthesis) return;
+  const el = document.getElementById(elId);
+  if (!el) return;
+  window.speechSynthesis.cancel();
+  const langMap = { en:'en-US', sq:'sq', ar:'ar-SA', ko:'ko-KR' };
+
+  // Build full text: question + any MC answer choices in the same card
+  let fullText = el.textContent.trim();
+  const card = el.closest('.q-card');
+  if (card) {
+    const choices = card.querySelectorAll('.mc-option label');
+    if (choices.length) {
+      fullText += '. Your choices are: ';
+      choices.forEach((c, i) => { fullText += c.textContent.trim() + (i < choices.length - 1 ? ', ' : '.'); });
+    }
+  }
+
+  const utt = new SpeechSynthesisUtterance(fullText);
+  utt.lang = langMap[currentLang] || 'en-US';
+  utt.rate = 0.88;
+  window.speechSynthesis.speak(utt);
+}
+
+// ════════════════════════════════════════════════════════════
+// STT
+// ════════════════════════════════════════════════════════════
+function toggleMic() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('micBtn');
+  const textarea = document.getElementById('saAnswer');
+
+  if (!SpeechRecognition) {
+    alert('Speech recognition requires Chrome or Edge. Please switch browsers.');
+    return;
+  }
+
+  // If already recording, stop
+  if (micActive && micRecognition) {
+    micRecognition.stop();
+    return;
+  }
+
+  micRecognition = new SpeechRecognition();
+  const langMap = { en:'en-US', sq:'sq-AL', ar:'ar-SA', ko:'ko-KR' };
+  micRecognition.lang = langMap[currentLang] || 'en-US';
+  micRecognition.continuous = false;   // single utterance — most reliable across devices
+  micRecognition.interimResults = false;
+
+  // Snapshot what's already typed so we can append
+  const baseText = textarea.value;
+  let accumulatedFinal = '';
+
+  micRecognition.onstart = () => {
+    micActive = true;
+    btn.textContent = '⏹ Stop Recording';
+    btn.classList.add('recording');
+    textarea.placeholder = '🎤 Listening…';
+  };
+
+  micRecognition.onresult = (e) => {
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) {
+        accumulatedFinal += e.results[i][0].transcript + ' ';
+      }
+    }
+    textarea.value = (baseText ? baseText.trimEnd() + ' ' : '') + accumulatedFinal.trim();
+  };
+
+  micRecognition.onerror = (e) => {
+    micActive = false;
+    btn.textContent = I18N[currentLang].speakBtn || '🎤 Speak Answer';
+    btn.classList.remove('recording');
+    textarea.placeholder = 'Type your answer here…';
+    if (e.error === 'not-allowed') {
+      alert('Microphone access was denied. Please allow microphone permission in your browser settings and try again.');
+    } else if (e.error !== 'aborted') {
+      alert('Microphone error: ' + e.error + '. Please try again.');
+    }
+  };
+
+  micRecognition.onend = () => {
+    micActive = false;
+    btn.textContent = I18N[currentLang].speakBtn || '🎤 Speak Answer';
+    btn.classList.remove('recording');
+    textarea.placeholder = 'Type your answer here…';
+    // Auto-restart if there's content accumulating (lets students speak in chunks)
+    if (accumulatedFinal.trim()) {
+      btn.textContent = '🎤 Continue Speaking';
+    }
+  };
+
+  try {
+    micRecognition.start();
+  } catch(e) {
+    micActive = false;
+    btn.textContent = I18N[currentLang].speakBtn || '🎤 Speak Answer';
+    btn.classList.remove('recording');
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// AI GRADING
+// ════════════════════════════════════════════════════════════
+async function gradeWithAI() {
+  const answer = document.getElementById('saAnswer').value.trim();
+  const result = document.getElementById('aiResult');
+  if (!answer || answer.length < 20) {
+    result.className = 'ai-result show error';
+    result.innerHTML = 'Please write a more complete answer before checking.';
+    return;
+  }
+  result.className = 'ai-result show grading';
+  result.innerHTML = '⏳ Grading your response…';
+  const rubric = `You are grading a 7th-grade short answer response about ancient China dynasties (Shang, Zhou, or Qin ONLY — NOT Han).
+Rubric (2 points each, 8 points total):
+1. Names a specific achievement (Oracle Bones, Great Wall, Confucianism/philosophy, standardization, bronze casting, oracle bones, Mandate of Heaven, Legalism, iron tools, etc.)
+2. Correctly names one of the three dynasties: Shang, Zhou, or Qin
+3. Explains what the achievement was used for or its purpose
+4. Explains why it is important/relevant today
+
+Student response: "${answer}"
+
+Return ONLY valid JSON: {"score": <0-8>, "rubric": [{"criterion": "...", "earned": <0-2>, "feedback": "..."},{"criterion": "...","earned": <0-2>,"feedback": "..."},{"criterion": "...","earned": <0-2>,"feedback": "..."},{"criterion": "...","earned": <0-2>,"feedback": "..."}], "overall": "..."}`
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 600,
+        messages: [{ role: 'user', content: rubric }]
+      })
+    });
+    const data = await resp.json();
+    const raw = data.content.map(c => c.text || '').join('');
+    const clean = raw.replace(/```json|```/g,'').trim();
+    const parsed = JSON.parse(clean);
+    const pct = Math.round((parsed.score / 8) * 100);
+    let color = parsed.score >= 6 ? '#3B6D11' : parsed.score >= 4 ? '#854F0B' : '#993C1D';
+    let rubricHTML = parsed.rubric.map(r =>
+      `<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;">
+        <span style="background:${r.earned===2?'#3B6D11':r.earned===1?'#854F0B':'#993C1D'};color:#fff;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0;">${r.earned}/2</span>
+        <span style="font-size:12px;line-height:1.4;"><strong>${r.criterion}:</strong> ${r.feedback}</span>
+      </div>`).join('');
+    result.className = 'ai-result show done';
+    result.innerHTML = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <div class="ai-score" style="color:${color}">${parsed.score}/8</div>
+      <div style="flex:1;background:#C0DD97;border-radius:6px;height:10px;overflow:hidden;"><div style="background:${color};height:10px;width:${pct}%;border-radius:6px;transition:width 0.5s;"></div></div>
+      <div style="font-size:13px;color:${color};font-weight:700;">${pct}%</div>
+    </div>
+    ${rubricHTML}
+    <div style="margin-top:8px;font-size:13px;font-style:italic;color:#3B6D11;">${parsed.overall}</div>
+    <div style="margin-top:6px;font-size:11px;color:#888;">AI feedback is a guide — your teacher will assign the final grade.</div>`;
+  } catch(e) {
+    result.className = 'ai-result show error';
+    result.innerHTML = 'Could not connect to AI grader. Please check your answer and try again, or ask your teacher for help.';
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// COLLECT ANSWERS
+// ════════════════════════════════════════════════════════════
+function collectAnswers() {
+  const answers = {};
+  // MC
+  for (let i = 1; i <= 9; i++) {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    answers[`q${i}`] = sel ? sel.value : '';
+  }
+  // T/F
+  TF_DATA.forEach(d => { answers[d.id] = document.getElementById('val-' + d.id)?.value || ''; });
+  // Matching
+  MATCH_DATA.forEach(d => { answers[d.id] = document.getElementById('sel-' + d.id)?.value || ''; });
+  // Short answer
+  answers.shortAnswer = document.getElementById('saAnswer').value;
+  return answers;
+}
+
+// ════════════════════════════════════════════════════════════
+// SUBMIT TO GOOGLE SHEETS
+// ════════════════════════════════════════════════════════════
+// ┌─────────────────────────────────────────────────────────────┐
+// │  HOW TO TIE TO YOUR GOOGLE FORM SPREADSHEET:               │
+// │  1. Open your Google Form → click ⋮ → Get pre-filled link  │
+// │  2. Fill in a dummy answer for each field                   │
+// │  3. Click "Get Link" — the URL contains entry.XXXXXXX IDs  │
+// │  4. Replace FORM_ID and all entry.XXXXXXX values below     │
+// │  5. Add a "Modified Test" column to your sheet to tag these │
+// └─────────────────────────────────────────────────────────────┘
+const FORM_ID  = 'YOUR_FORM_ID_HERE'; // e.g. 1FAIpQLSf...
+const ENTRY    = {
+  firstName:  'entry.000000001', // Replace with your real entry IDs
+  lastName:   'entry.000000002',
+  hour:       'entry.000000003',
+  testType:   'entry.000000004', // add a "Test Type" field to your form
+  q1:'entry.000000005', q2:'entry.000000006', q3:'entry.000000007',
+  q4:'entry.000000008', q5:'entry.000000009', q6:'entry.000000010',
+  q7:'entry.000000011', q8:'entry.000000012', q9:'entry.000000013',
+  tf1:'entry.000000014', tf2:'entry.000000015', tf3:'entry.000000016',
+  tf4:'entry.000000017', tf5:'entry.000000018', tf6:'entry.000000019',
+  tf7:'entry.000000020',
+  match1:'entry.000000021', match2:'entry.000000022',
+  match3:'entry.000000023', match4:'entry.000000024',
+  shortAnswer:'entry.000000025'
+};
+
+async function submitTest() {
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName  = document.getElementById('lastName').value.trim();
+  const hour      = document.getElementById('hourSel').value;
+  const status    = document.getElementById('submitStatus');
+
+  if (!firstName || !lastName || !hour) {
+    status.className = 'submit-status error';
+    status.textContent = '⚠ Please enter your first name, last name, and select your hour before submitting.';
+    return;
+  }
+  status.className = 'submit-status';
+  status.textContent = 'Submitting…';
+
+  const answers = collectAnswers();
+  const formData = new FormData();
+  formData.append(ENTRY.firstName,  firstName);
+  formData.append(ENTRY.lastName,   lastName);
+  formData.append(ENTRY.hour,       hour);
+  formData.append(ENTRY.testType,   'Modified');
+  Object.entries(answers).forEach(([k, v]) => { if (ENTRY[k]) formData.append(ENTRY[k], v); });
+
+  if (FORM_ID === 'YOUR_FORM_ID_HERE') {
+    // Dev mode — show what would be submitted
+    status.className = 'submit-status success';
+    status.innerHTML = '✓ Dev mode: answers collected. Replace FORM_ID and ENTRY IDs to enable live submission.<br><small style="color:#666">Name: ' + firstName + ' ' + lastName + ' | Hour: ' + hour + ' | Answers: ' + JSON.stringify(answers).substring(0,80) + '…</small>';
+    return;
+  }
+
+  try {
+    await fetch(`https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`, {
+      method: 'POST', mode: 'no-cors', body: formData
+    });
+    status.className = 'submit-status success';
+    status.textContent = '✓ Test submitted successfully! You may close this window.';
+    document.querySelector('.submit-btn').disabled = true;
+    document.querySelector('.submit-btn').style.opacity = '0.5';
+  } catch(e) {
+    status.className = 'submit-status error';
+    status.textContent = '⚠ Submission failed. Please tell your teacher — your answers are still on screen.';
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+buildTF();
+buildMatch();
+// click on any q-card to activate focus
+document.addEventListener('click', e => {
+  const card = e.target.closest('.q-card');
+  if (card && focusModeOn) { activateFocus(card.id); }
+});
+</script>
+</body>
+</html>
